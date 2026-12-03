@@ -75,9 +75,144 @@ document.addEventListener('DOMContentLoaded', () => {
   themeToggle?.addEventListener('click',()=>{const next=html.dataset.theme==='dark'?'light':'dark';setTheme(next);try{localStorage.setItem('portfolio-theme',next);}catch(e){}});
 
   // Project filters
-  const cards=[...document.querySelectorAll('.project-card')], filters=[...document.querySelectorAll('.filter-btn')];
-  const filterProjects=filter=>cards.forEach((card,i)=>{const show=filter==='all'||card.dataset.category===filter;card.hidden=!show;card.classList.toggle('animate',show);if(show)card.style.animationDelay=`${i*70}ms`;});
-  filters.forEach(btn=>{btn.addEventListener('click',()=>{filters.forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});btn.classList.add('active');btn.setAttribute('aria-pressed','true');filterProjects(btn.dataset.filter||'all');});btn.setAttribute('aria-pressed',btn.classList.contains('active')?'true':'false');});filterProjects('all');
+  let cards=[...document.querySelectorAll('.project-card')];
+  const filters=[...document.querySelectorAll('.filter-btn')];
+  let activeFilter=document.querySelector('.filter-btn.active')?.dataset.filter||'all';
+  const filterProjects=filter=>{activeFilter=filter;cards.forEach((card,i)=>{const show=filter==='all'||card.dataset.category===filter;card.hidden=!show;card.classList.toggle('animate',show);if(show)card.style.animationDelay=`${i*70}ms`;});};
+  filters.forEach(btn=>{btn.addEventListener('click',()=>{filters.forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});btn.classList.add('active');btn.setAttribute('aria-pressed','true');filterProjects(btn.dataset.filter||'all');});btn.setAttribute('aria-pressed',btn.classList.contains('active')?'true':'false');});filterProjects(activeFilter);
+
+  const contentUrl=value=>{
+    const raw=String(value||'').trim();
+    if(!raw)return '';
+    try {
+      const url=new URL(raw,window.location.href);
+      return url.protocol==='http:'||url.protocol==='https:'?url.href:'';
+    } catch { return ''; }
+  };
+  const element=(tag,className,text)=>{
+    const node=document.createElement(tag);
+    if(className)node.className=className;
+    if(text!==undefined)node.textContent=String(text);
+    return node;
+  };
+  const renderManagedContent=data=>{
+    const projectsGrid=document.querySelector('.projects-grid');
+    const writingGrid=document.querySelector('.writing-grid');
+    if(!projectsGrid||!writingGrid||!Array.isArray(data.projects)||!Array.isArray(data.articles))throw new Error('The content response has an unexpected shape.');
+
+    if(data.profile&&typeof data.profile==='object'){
+      const heroDescription=document.querySelector('.hero-description');
+      const aboutHeading=document.querySelector('.about-text h3');
+      const aboutText=document.querySelector('.about-text > p');
+      if(heroDescription&&typeof data.profile.heroDescription==='string')heroDescription.textContent=data.profile.heroDescription;
+      if(aboutHeading&&typeof data.profile.aboutHeading==='string')aboutHeading.textContent=data.profile.aboutHeading;
+      if(aboutText&&typeof data.profile.aboutText==='string')aboutText.textContent=data.profile.aboutText;
+    }
+
+    if(data.skills&&typeof data.skills==='object'){
+      document.querySelectorAll('.skills-category').forEach(category=>{
+        const heading=category.querySelector('h3')?.textContent.trim();
+        const entries=heading?data.skills[heading]:null;
+        const bars=category.querySelector('.skill-bars');
+        if(!bars||!Array.isArray(entries))return;
+        const items=entries.map(item=>{
+          const row=element('div','skill-bar');
+          row.appendChild(element('span','skill-name',item.name));
+          const level=Number(item.level);
+          const progress=element('div','skill-progress');
+          progress.style.setProperty('--skill-level',`${Number.isFinite(level)?Math.max(0,Math.min(100,level)):0}%`);
+          row.appendChild(progress);
+          return row;
+        });
+        bars.replaceChildren(...items);
+      });
+    }
+
+    if(Array.isArray(data.techTags)){
+      const techTags=document.querySelector('.tech-tags');
+      if(techTags)techTags.replaceChildren(...data.techTags.map(tag=>element('span','tech-tag',tag)));
+    }
+
+    const projectCards=data.projects.map(project=>{
+      const card=element('div','project-card');
+      card.dataset.category=project.category;
+      const imageWrap=element('div','project-image');
+      const image=element('img');
+      image.src=contentUrl(project.image);
+      image.alt=String(project.imageAlt||project.title||'Project image');
+      image.loading='lazy';
+      imageWrap.appendChild(image);
+      const linkUrl=contentUrl(project.link);
+      if(linkUrl){
+        const overlay=element('div','project-overlay');
+        const link=element('a','project-link');
+        link.href=linkUrl;
+        link.target='_blank';
+        link.rel='noopener noreferrer';
+        link.setAttribute('aria-label',`View ${project.title}`);
+        link.appendChild(element('i','bx bx-link-external'));
+        overlay.appendChild(link);
+        imageWrap.appendChild(overlay);
+      }
+      const info=element('div','project-info');
+      info.appendChild(element('h3','',project.title));
+      info.appendChild(element('p','',project.description));
+      const tech=element('div','project-tech');
+      (Array.isArray(project.technologies)?project.technologies:[]).forEach(item=>tech.appendChild(element('span','',item)));
+      info.appendChild(tech);
+      card.append(imageWrap,info);
+      return card;
+    });
+
+    const articleCards=data.articles.map(article=>{
+      const card=element('article','writing-card');
+      const imageUrl=contentUrl(article.image);
+      const leadUrl=contentUrl(article.link);
+      const imageWrap=element(leadUrl?'a':'div','writing-image');
+      if(leadUrl){
+        imageWrap.href=leadUrl;
+        imageWrap.target='_blank';
+        imageWrap.rel='noopener noreferrer';
+        imageWrap.setAttribute('aria-label',`Read ${article.title}`);
+      }
+      if(imageUrl){
+        const image=element('img');
+        image.src=imageUrl;
+        image.alt=String(article.imageAlt||article.title||'Article image');
+        image.loading='lazy';
+        imageWrap.appendChild(image);
+      }
+      imageWrap.appendChild(element('span','writing-category',article.category));
+      const content=element('div','writing-content');
+      const date=String(article.date||'').trim();
+      const category=String(article.category||'').trim();
+      content.appendChild(element('p','writing-meta',[date,category].filter(Boolean).join(' • ')));
+      content.appendChild(element('h3','',article.title));
+      content.appendChild(element('p','',article.excerpt));
+      const actions=element('div','writing-actions');
+      [[article.link,'Read article','bx bx-right-arrow-alt'],[article.secondaryLink,'More','bx bx-link-external']].forEach(([value,label,icon])=>{
+        const url=contentUrl(value);
+        if(!url)return;
+        const link=element('a');
+        link.href=url;
+        link.target='_blank';
+        link.rel='noopener noreferrer';
+        link.append(document.createTextNode(label+' '),element('i',icon));
+        actions.appendChild(link);
+      });
+      content.appendChild(actions);
+      card.append(imageWrap,content);
+      return card;
+    });
+    projectsGrid.replaceChildren(...projectCards);
+    writingGrid.replaceChildren(...articleCards);
+    cards=[...document.querySelectorAll('.project-card')];
+    filterProjects(activeFilter);
+  };
+  fetch('api/content.php',{headers:{Accept:'application/json'}})
+    .then(response=>{if(!response.ok)throw new Error(`Content API returned ${response.status}.`);return response.json();})
+    .then(renderManagedContent)
+    .catch(error=>console.warn('Using the bundled portfolio content because managed content could not be loaded.',error));
 
   // Original service-card tilt feature, enabled only for mouse/trackpad users.
   if(matchMedia('(hover: hover) and (pointer: fine)').matches) document.querySelectorAll('[data-tilt]').forEach(card=>{card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.transform=`perspective(900px) rotateX(${(.5-y)*5}deg) rotateY(${(x-.5)*5}deg) translateY(-4px)`;});card.addEventListener('mouseleave',()=>card.style.transform='');});

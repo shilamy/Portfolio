@@ -1,0 +1,150 @@
+{
+    "profile": {
+        "heroDescription": "Software developer with an interest in building responsive web applications, practical information systems and thoughtful user experiences. I work across frontend development, backend technologies, data and ICT operations.",
+        "aboutHeading": "Software Developer & Technology Professional",
+        "aboutText": "I enjoy translating ideas into useful digital solutions. I design responsive interfaces, backend systems, database-driven applications, data workflows, and ICT operations."
+    },
+    "skills": {
+        "Frontend": [
+            {
+                "name": "JavaScript",
+                "level": 95
+            },
+            {
+                "name": "React",
+                "level": 90
+            },
+            {
+                "name": "CSS",
+                "level": 92
+            }
+        ],
+        "Backend": [
+            {
+                "name": "Java",
+                "level": 88
+            },
+            {
+                "name": "Spring Boot",
+                "level": 85
+            },
+            {
+                "name": "Node.js",
+                "level": 80
+            }
+        ]
+    },
+    "techTags": [
+        "JavaScript",
+        "React",
+        "Node.js",
+        "Java",
+        "Spring Boot",
+        "Python",
+        "Figma"
+    ],
+    "projects": [
+        {
+            "id": "task-manager-ui",
+            "title": "Task Manager UI",
+            "description": "Modern task management interface designed in Figma with intuitive UX patterns",
+            "category": "design",
+            "image": "assets/Projects/course-1.jpg",
+            "imageAlt": "Task Manager UI",
+            "link": "https://www.figma.com/community/file/1379425935719309405",
+            "technologies": [
+                "Figma",
+                "UI/UX"
+            ]
+        },
+        {
+            "id": "health-clinic-system",
+            "title": "Health Clinic System",
+            "description": "Java application for patient management and risk assessment",
+            "category": "fullstack",
+            "image": "assets/Projects/course-11.jpg",
+            "imageAlt": "Health Clinic System",
+            "link": "https://github.com/shilamy/Clinic",
+            "technologies": [
+                "Java",
+                "Spring Boot"
+            ]
+        },
+        {
+            "id": "mechanical-workshop",
+            "title": "Mechanical Workshop",
+            "description": "Fully responsive service showcase website for automotive workshop",
+            "category": "web",
+            "image": "assets/Projects/product list.png",
+            "imageAlt": "Mechanical Workshop",
+            "link": "https://jade-creponne-bcc6f3.netlify.app/",
+            "technologies": [
+                "HTML/CSS",
+                "JavaScript"
+            ]
+        },
+        {
+            "id": "e-commerce-application",
+            "title": "E-commerce Application",
+            "description": "Fully responsive online store for selling products",
+            "category": "web",
+            "image": "assets/Projects/e-app/Screenshot (15).png",
+            "imageAlt": "E-commerce Application",
+            "link": "https://github.com/shilamy/E-Commerce-patch-1/blob/master/README.md",
+            "technologies": [
+                "HTML/CSS/JavaScript",
+                "PHP"
+            ]
+        },
+        {
+            "id": "chama-application",
+            "title": "Chama Application",
+            "description": "Fully responsive application for managing community savings groups",
+            "category": "fullstack",
+            "image": "assets/Projects/chama_app.png",
+            "imageAlt": "Chama Application",
+            "link": "https://github.com/shilamy/chama_app",
+            "technologies": [
+                "HTML/CSS/JavaScript",
+                "PHP",
+                "Laravel"
+            ]
+        }
+    ],
+    "articles": [
+        {
+            "id": "baby-brains-ai-learning",
+            "title": "Cracking the Code: Baby Brains and AI Learning",
+            "excerpt": "Explores how the way babies learn, adapt and build an understanding of the world can offer useful perspectives on how artificial intelligence learns.",
+            "category": "AI & Learning",
+            "date": "September 2025",
+            "image": "assets/blog1.jpg",
+            "imageAlt": "Visual for Cracking the Code: Baby Brains and AI Learning",
+            "link": "https://shilamy.medium.com/cognitive-science-meets-the-babys-mind-f8960bf74dd1",
+            "secondaryLink": "https://www.linkedin.com/pulse/cracking-code-baby-brains-ai-learning-sheila-mwangi-dlqqf/"
+        },
+        {
+            "id": "human-mind-and-ai",
+            "title": "Understanding AI Through the Lens of the Human Mind",
+            "excerpt": "Considers what cognitive science can teach us about AI, and why human cognition involves more than information processing alone.",
+            "category": "Human Mind & AI",
+            "date": "July 2025",
+            "image": "assets/blog2.jpg",
+            "imageAlt": "Visual for Understanding AI Through the Lens of the Human Mind",
+            "link": "https://www.linkedin.com/pulse/understanding-ai-through-lens-human-mind-sheila-mwangi-menrf",
+            "secondaryLink": ""
+        },
+        {
+            "id": "cognitive-science-and-ai",
+            "title": "The Birth of Cognitive Science and Artificial Intelligence",
+            "excerpt": "Looks at the intellectual foundations of cognitive science and the development of artificial intelligence as related fields of inquiry.",
+            "category": "Cognitive Science",
+            "date": "Research & reflection",
+            "image": "assets/blog3.jpg",
+            "imageAlt": "Visual for The Birth of Cognitive Science and Artificial Intelligence",
+            "link": "https://shilamy.medium.com/the-birth-of-cognitive-science-and-artificial-intelligence-009099ba6900",
+            "secondaryLink": ""
+        }
+    ],
+    "resources": []
+}

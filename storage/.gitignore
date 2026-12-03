@@ -1,0 +1,6 @@
+admin.json
+content.lock
+content-*.tmp
+login-attempts.json
+resources/*
+!resources/.htaccess

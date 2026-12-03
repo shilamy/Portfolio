@@ -282,19 +282,21 @@ body {
   transition: var(--transition-fast);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
   .menu-toggle {
     display: flex;
   }
   
   .nav-menu {
-    position: fixed;
+    position: absolute;
     top: 100%;
     left: 0;
     right: 0;
     background: rgb(var(--color-bg-primary));
     flex-direction: column;
-    padding: var(--space-8);
+    max-height: calc(100vh - 5rem);
+    overflow-y: auto;
+    padding: var(--space-4) var(--space-6);
     gap: var(--space-4);
     transform: translateY(-100%);
     opacity: 0;
@@ -681,7 +683,7 @@ section {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: var(--space-8);
 }
 
@@ -783,7 +785,7 @@ section {
 
 .skills-wrapper {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: var(--space-12);
 }
 
@@ -883,7 +885,7 @@ section {
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
   gap: var(--space-8);
 }
 
@@ -1257,6 +1259,24 @@ section {
 }
 
 @media (max-width: 480px) {
+  .nav-container { padding: 0 1rem; gap: .5rem; }
+  .theme-toggle { width: 2.5rem; height: 2.5rem; flex: 0 0 auto; }
+  .menu-toggle { flex: 0 0 auto; }
+
+  .container { padding-left: 1rem; padding-right: 1rem; }
+
+  .about-section,
+  .services-section,
+  .skills-section,
+  .projects-section,
+  .contact-section {
+    margin-left: .75rem;
+    margin-right: .75rem;
+  }
+
+  .hero { padding-left: 1rem; padding-right: 1rem; }
+  .profile-card { width: min(20rem, 100%); height: auto; aspect-ratio: 1; }
+
   .hero-cta {
     flex-direction: column;
     align-items: stretch;
@@ -1342,7 +1362,8 @@ section {
 .error-message.show { opacity: 1; }
 .form-status { margin-top: .85rem; font-size: .9rem; color: rgb(var(--color-accent)); }
 .project-card[hidden] { display: none !important; }
-@media (max-width: 768px) { .nav-menu { visibility: hidden; } .nav-menu.active { visibility: visible; } .hero { padding-top: 7.5rem; } }
+@media (max-width: 1100px) { .nav-menu { visibility: hidden; } .nav-menu.active { visibility: visible; } }
+@media (max-width: 768px) { .hero { padding-top: 7.5rem; } }
 @media (prefers-reduced-motion: reduce) { .particles-canvas { display: none; } }
 
 
